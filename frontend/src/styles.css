@@ -1,0 +1,258 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-stone-50 text-stone-800;
+  background-image:
+    radial-gradient(circle at top left, rgba(141, 95, 48, 0.08), transparent 24%),
+    radial-gradient(circle at bottom right, rgba(203, 163, 110, 0.1), transparent 22%);
+}
+
+.container-app {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+.card {
+  @apply rounded-3xl border border-stone-200 bg-white shadow-soft;
+}
+
+.glass-card {
+  @apply rounded-[2rem] border border-white/60 bg-white/70 shadow-soft backdrop-blur;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-full bg-brand-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-600;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center rounded-full border border-stone-300 px-5 py-3 text-sm font-semibold text-stone-700 transition hover:border-brand-500 hover:text-brand-600;
+}
+
+.input {
+  @apply w-full rounded-2xl border border-stone-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-brand-500 focus:ring-4 focus:ring-brand-100;
+}
+
+.textarea {
+  @apply input min-h-32 resize-y;
+}
+
+.badge {
+  @apply inline-flex rounded-full bg-brand-100 px-3 py-1 text-xs font-semibold text-brand-700;
+}
+
+.category-pill {
+  @apply rounded-full border border-stone-200 bg-white px-4 py-2 text-sm font-semibold text-stone-700 transition hover:border-brand-400 hover:text-brand-600;
+}
+
+.category-pill-active {
+  @apply border-brand-500 bg-brand-500 text-white hover:text-white;
+}
+
+.pagination-btn {
+  @apply inline-flex min-w-10 items-center justify-center rounded-full border border-stone-200 bg-white px-3 py-2 text-sm font-semibold text-stone-700 transition hover:border-brand-500 hover:text-brand-600 disabled:cursor-not-allowed disabled:opacity-40;
+}
+
+.pagination-btn-active {
+  @apply border-brand-500 bg-brand-500 text-white hover:text-white;
+}
+
+.subtle-float {
+  animation: subtleFloat 8s ease-in-out infinite;
+}
+
+.fade-up {
+  animation: fadeUp 0.9s ease both;
+}
+
+.pulse-soft {
+  animation: pulseSoft 2.8s ease-in-out infinite;
+}
+
+.hero-reveal {
+  animation: riseIn 0.9s ease both;
+}
+
+.hero-reveal-delay {
+  animation: riseIn 1.1s ease both;
+}
+
+.hero-reveal-delay-2 {
+  animation: riseIn 1.25s ease both;
+}
+
+.hero-image {
+  animation: zoomFloat 14s ease-in-out infinite;
+}
+
+.shine-card,
+.product-card,
+.category-card,
+.gallery-card,
+.review-card,
+.payment-card,
+.dashboard-card,
+.step-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine-card::after,
+.payment-card::after,
+.dashboard-card::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(120deg, transparent 35%, rgba(255, 255, 255, 0.5) 50%, transparent 65%);
+  transform: translateX(-120%) rotate(12deg);
+  transition: transform 1.1s ease;
+}
+
+.shine-card:hover::after,
+.payment-card:hover::after,
+.dashboard-card:hover::after {
+  transform: translateX(120%) rotate(12deg);
+}
+
+.product-card:hover,
+.category-card:hover,
+.gallery-card:hover,
+.review-card:hover,
+.payment-card:hover,
+.step-card:hover {
+  transform: translateY(-6px);
+}
+
+.product-card,
+.category-card,
+.gallery-card,
+.review-card,
+.payment-card,
+.step-card {
+  transition: transform 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease;
+}
+
+.product-card:hover,
+.category-card:hover,
+.gallery-card:hover,
+.review-card:hover,
+.payment-card:hover,
+.step-card:hover {
+  box-shadow: 0 26px 70px rgba(42, 27, 12, 0.14);
+  border-color: rgba(141, 95, 48, 0.28);
+}
+
+.perspective-card {
+  transform-style: preserve-3d;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(50px);
+  opacity: 0.5;
+}
+
+.orb-1 {
+  left: 2%;
+  top: 2rem;
+  height: 14rem;
+  width: 14rem;
+  background: rgba(141, 95, 48, 0.2);
+  animation: drift 13s ease-in-out infinite;
+}
+
+.orb-2 {
+  right: 8%;
+  top: 8rem;
+  height: 18rem;
+  width: 18rem;
+  background: rgba(217, 119, 6, 0.16);
+  animation: drift 18s ease-in-out infinite reverse;
+}
+
+.orb-3 {
+  bottom: 6rem;
+  left: 28%;
+  height: 10rem;
+  width: 10rem;
+  background: rgba(203, 163, 110, 0.2);
+  animation: drift 15s ease-in-out infinite;
+}
+
+.mesh-lines {
+  position: absolute;
+  inset: 0;
+  opacity: 0.24;
+  background-image: linear-gradient(rgba(141, 95, 48, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(141, 95, 48, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(circle at center, black 42%, transparent 88%);
+}
+
+@keyframes subtleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 12px 28px rgba(34, 197, 94, 0.22);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 18px 34px rgba(34, 197, 94, 0.3);
+  }
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes zoomFloat {
+  0%, 100% {
+    transform: scale(1) translateY(0);
+  }
+  50% {
+    transform: scale(1.05) translateY(-6px);
+  }
+}
+
+@keyframes drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(20px, -18px, 0);
+  }
+}
